@@ -32,7 +32,7 @@ from sklearn.metrics.pairwise import cosine_similarity
 # ══════════════════════════════════════════════════════════════
 #  KONFIGURASI
 # ══════════════════════════════════════════════════════════════
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+BASE_DIR = Path(__file__).parent
 DATASET_PATH       = os.path.join(BASE_DIR, "skripsi_dataset.csv")
 DB_PATH            = os.path.join(BASE_DIR, "log.db")
 
@@ -921,7 +921,7 @@ async def log_summary(_: None = Depends(verify_admin_token)):
 # ══════════════════════════════════════════════════════════════
 #  STATIC + SPA FALLBACK
 # ══════════════════════════════════════════════════════════════
-app.mount("/static", StaticFiles(directory=str(BASE_DIR / "static")), name="static")
+app.mount("/static", StaticFiles(directory=os.path.join(BASE_DIR, "static")), name="static")
 
 @app.get("/{full_path:path}", include_in_schema=False)
 async def spa_fallback(full_path: str):
